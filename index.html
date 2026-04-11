@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos Algorítmicos - Retos y Ejercicios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .author {
+            font-size: 0.95em;
+            color: #888;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            border-left-color: #764ba2;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6em;
+        }
+
+        .card h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .step {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .step strong {
+            color: #667eea;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #61dafb;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+
+        /* Retos Section */
+        .retos-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .retos-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .reto {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .reto h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .reto-content {
+            margin-top: 15px;
+        }
+
+        ol, ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* Tabla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            color: #666;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #764ba2;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .retos-section {
+                padding: 20px;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+
+        .objective-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .files-list {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .file-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-item strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎓 Fundamentos Algorítmicos</h1>
+            <p>Ejercicios y Retos de Lógica Digital</p>
+            <div class="author">
+                <strong>Autor:</strong> Jhoan Sebastián Bedoya Cataño<br>
+                <strong>Fecha:</strong> 2026-04-11
+            </div>
+        </header>
+
+        <!-- Objetivos de Aprendizaje -->
+        <div class="grid">
+            <div class="card">
+                <h2>🎯 Objetivos de Aprendizaje</h2>
+                <div style="margin-top: 15px;">
+                    <p><strong>✓ Comprender</strong> la lógica digital y circuitos booleanos</p>
+                    <p><strong>✓ Aplicar</strong> operadores lógicos (AND, OR, NOT)</p>
+                    <p><strong>✓ Resolver</strong> expresiones booleanas complejas</p>
+                    <p><strong>✓ Diseñar</strong> algoritmos para problemas de control</p>
+                    <p><strong>✓ Analizar</strong> sistemas de control digital</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📂 Contenido del Repositorio</h2>
+                <div class="files-list">
+                    <div class="file-item">
+                        <strong>📄 README.md</strong> - Documentación principal
+                    </div>
+                    <div class="file-item">
+                        <strong>📋 README-tarea1.md</strong> - Detalles de la tarea 1
+                    </div>
+                    <div class="file-item">
+                        <strong>📊 Actividad 1, BANCO.docx</strong> - Documento principal
+                    </div>
+                    <div class="file-item">
+                        <strong>🖼️ Diagrama banco</strong> - Diagrama visual
+                    </div>
+                    <div class="file-item">
+                        <strong>🌐 index.html</strong> - Esta página web
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💡 Conceptos Clave</h2>
+                <h3>Operadores Booleanos</h3>
+                <p><strong>AND (&)</strong>: Verdadero si ambos son verdaderos</p>
+                <p><strong>OR (|)</strong>: Verdadero si al menos uno es verdadero</p>
+                <p><strong>NOT (!)</strong>: Invierte el valor booleano</p>
+                <h3>Operadores Aritméticos</h3>
+                <p><strong>MOD</strong>: Módulo (residuo de división)</p>
+                <p><strong>==</strong>: Igualdad</p>
+                <p><strong>&gt;, &lt;, ≤, ≥</strong>: Comparación</p>
+            </div>
+        </div>
+
+        <!-- Retos Principales -->
+        <div class="retos-section">
+            <h2>🔐 Retos Principales</h2>
+
+            <!-- Reto A -->
+            <div class="reto">
+                <h3>🏧 Reto A: El Algoritmo de la Bóveda</h3>
+                <div class="reto-content">
+                    <p><strong>Objetivo:</strong> Abrir la puerta sin que la alarma quede sonando.</p>
+                    
+                    <h3 style="margin-top: 20px; color: #667eea;">Secuencia Paso a Paso:</h3>
+                    
+                    <div class="step">
+                        <strong>Paso 1:</strong> Encender el interruptor <strong>A</strong>
+                        <p style="margin-top: 8px; color: #555;">Activa la energía principal. La alarma no suena porque B está apagado en este momento.</p>
+                    </div>
+
+                    <div class="step">
+                        <strong>Paso 2:</strong> Encender el interruptor <strong>B</strong>
+                        <p style="margin-top: 8px; color: #555;">Ahora A y B están encendidos, pero la alarma se activa.</p>
+                    </div>
+
+                    <div class="step">
+                        <strong>Paso 3:</strong> Encender el interruptor <strong>C</strong>
+                        <p style="margin-top: 8px; color: #555;">Apaga la alarma, ya que A está encendido.</p>
+                    </div>
+
+                    <div class="success">
+                        <strong>✓ Resultado Final:</strong> A y B encendidos, alarma apagada, puerta abierta
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reto B -->
+            <div class="reto">
+                <h3>🧮 Reto B: Desactivando el Sistema (Evaluación)</h3>
+                <div class="reto-content">
+                    <p><strong>Expresión a resolver:</strong></p>
+                    <div class="code-block">
+NOT( (15 MOD 4) + 2 == 5 ) OR ( 10 * 2 > 15 AND NOT(8 / 4 <= 1) )
+                    </div>
+
+                    <h3 style="margin-top: 20px; color: #667eea;">Resolución Paso a Paso:</h3>
+
+                    <div class="step">
+                        <strong>Paso 1:</strong> Operaciones aritméticas internas
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>15 MOD 4 = <strong>3</strong></li>
+                            <li>3 + 2 = <strong>5</strong></li>
+                            <li>Evaluamos: 5 == 5 → <strong>Verdadero</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <strong>Paso 2:</strong> Aplicar NOT al primer bloque
+                        <p style="margin-top: 8px;">NOT(Verdadero) = <strong>Falso</strong></p>
+                    </div>
+
+                    <div class="step">
+                        <strong>Paso 3:</strong> Segundo bloque
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>10 × 2 = <strong>20</strong></li>
+                            <li>20 > 15 → <strong>Verdadero</strong></li>
+                            <li>8 ÷ 4 = <strong>2</strong></li>
+                            <li>2 ≤ 1 → <strong>Falso</strong></li>
+                            <li>NOT(Falso) = <strong>Verdadero</strong></li>
+                            <li>Verdadero AND Verdadero = <strong>Verdadero</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <strong>Paso 4:</strong> Unir ambos bloques con OR
+                        <p style="margin-top: 8px;">Falso OR Verdadero = <strong>Verdadero</strong></p>
+                    </div>
+
+                    <div class="success">
+                        <strong>✓ Resultado Final de la Expresión:</strong> <span style="font-size: 1.1em; font-weight: bold;">VERDADERO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actividad 1: El Banco -->
+        <div class="retos-section">
+            <h2>🏦 Actividad 1: El Banco</h2>
+            <p>Esta actividad práctica sobre sistemas de control digital proporciona un contexto real para aplicar conceptos de lógica booleana.</p>
+            
+            <h3 style="margin-top: 20px; color: #667eea;">Archivos Asociados:</h3>
+            <ul>
+                <li><strong>Actividad 1, BANCO.docx</strong> - Documento principal con instrucciones detalladas</li>
+                <li><strong>Diagrama banco</strong> - Diagrama visual del sistema de control</li>
+                <li><strong>README-tarea1.md</strong> - Documentación complementaria</li>
+            </ul>
+
+            <h3 style="margin-top: 20px; color: #667eea;">Conceptos Aplicados:</h3>
+            <ul>
+                <li>Compuertas lógicas digitales</li>
+                <li>Circuitos combinacionales</li>
+                <li>Tablas de verdad</li>
+                <li>Simplificación de expresiones booleanas</li>
+                <li>Sistemas de control automático</li>
+            </ul>
+        </div>
+
+        <!-- Referencias y Recursos -->
+        <div class="grid" style="margin-bottom: 40px;">
+            <div class="card">
+                <h2>📚 Referencias</h2>
+                <h3>Temas Relacionados:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><a href="https://en.wikipedia.org/wiki/Digital_logic" target="_blank">Fundamentos de Lógica Digital</a></li>
+                    <li><a href="https://es.wikipedia.org/wiki/%C3%81lgebra_de_Boole" target="_blank">Álgebra de Boole</a></li>
+                    <li><a href="https://www.freecodemap.org/operadores-logicos/" target="_blank">Operadores Lógicos</a></li>
+                    <li><a href="https://en.wikipedia.org/wiki/Truth_table" target="_blank">Tablas de Verdad</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🛠️ Herramientas Útiles</h2>
+                <p>Para resolver problemas de lógica digital:</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li>Tablas de verdad interactivas</li>
+                    <li>Simuladores de circuitos digitales</li>
+                    <li>Calculadoras booleanas</li>
+                    <li>Editores de diagramas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Fundamentos Algorítmicos</strong> © 2026</p>
+            <p>Repositorio educativo bajo licencia abierta</p>
+            <p><a href="https://github.com/jhoansebastianbedoya" target="_blank">Ver más proyectos en GitHub</a></p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Última actualización: 11 de Abril de 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
